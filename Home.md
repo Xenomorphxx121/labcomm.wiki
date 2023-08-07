@@ -5,10 +5,7 @@ Welcome to Labcomm!
 Labcomm is a simple, lightweight, and fast binary protocol for communicating with electronic hardware in the lab such as customer demonstration boards. It is very similar to an ethernet frame packet. One major difference is that electrical integrity features such as CRC checking and clock training have been removed since the intended transport mechanisms of USB or high-level TCP/IP should have these issues covered already.
 
 Figure 1 shows a pictorial representation of a Labcomm packet.
-┌──────────┬─────────┬────────────────┬───────────┬──────────────┬─────────────┬──────────┐  
-│ PREAMBLE │ VERSION │ DESTINATION ID │ SOURCE ID │ PAYLOAD SIZE │   PAYLOAD   │ ENDAMBLE │  
-└──────────┴─────────┴────────────────┴───────────┴──────────────┴─────────────┴──────────┘  
-│◄───10B──►│◄──1B───►│◄───2B────►│◄──────2B──────►│◄─────4B─────►│◄─SIZE(P/L)─►│◄───4B───►│
+![Packet](https://github.com/Xenomorphxx121/labcomm/blob/main/docs/assets/images/packet.PNG)
 Figure 1. A Single Labcomm Packet
 ### PREAMBLE
 The 7-byte preamble is a symbol that transceivers on each end of the wire scan for asynchronously. While not intended to deal explicitly with electrical noise problems, by searching for the preamble asynchronously, it is possible for the transceivers to, at least, attempt to recover from packet start/stop faults. Although this is unlikely to occur in the case of a USB cable for various reasons, the possibility for added robustness exists, nonetheless
