@@ -39,9 +39,7 @@ The payload has variable size ranging from 0 to 4,294,967,296 bytes. The payload
 The 4-byte endamble is an identifier token used to denote the end of a packet. As described in the payload size paragraph, the presence of the endamble combined with the payload size, gives a concrete place for the protocol parser to look for the end of a packet. If, following the payload size passed the payload, the endamble is not found, the message is rejected.
 The endamble is the binary values of the ASCII string: “TeoM” meaning: The End of Message”.
 The numeric values of the endamble are:  
-ASCII	T	e	o	M  
-Decimal	84	101	111	77  
-Hex	0x54	0x65	0x6F	0x4D  
+![Endamble](https://github.com/Xenomorphxx121/labcomm/blob/main/docs/assets/images/enadamble.PNG) 
 
 USEAGE EXAMPLES – Stowe Demo Board BCB606
 There needs to be a Labcomm parser on each end of the wire. PyICe supports Labcomm through its:
