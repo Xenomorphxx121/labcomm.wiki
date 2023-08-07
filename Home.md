@@ -12,10 +12,7 @@ The 7-byte preamble is a symbol that transceivers on each end of the wire scan f
 The ten-byte preamble exceeds the size of the meta-data between it and the payload (9 Bytes). Therefore, it should not be possible for preamble to inadvertently be detected with the meta-data. Likewise, asynchronous preamble detection is blanked when the parser (state) is receiving the payload.
 For want of any other random numbers, the preamble is defined as the 80-bits of the ASCII string: “L@BC0MmADI”. To ease debugging during human interaction, this is easily recognizable in debug printouts and serial port sniffers.
 The numeric values of the preamble are:  
-   
-ASCII	L	 @	B	C	0	M	m	A	D	I  
-Decimal 76	 64	66	67	48	77	109	65	68	73  
-Hex	    0x4C	0x40	0x42	0x43	0x30	0x4D	0x6D	0x41	0x44	0x49  
+![Preamble](https://github.com/Xenomorphxx121/labcomm/blob/main/docs/assets/images/preamble.PNG)
 
 ### VERSION
 The 1-byte version field falls under the category of meta data representing the Labcomm version. If it is necessary to augment this protocol in the future, the version field can be used to alert the host and or client (and possibly the user) that the host and client are incompatible.
